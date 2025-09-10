@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wolf in panda-s skin", "wolf in panda-s skin.csproj", "{C19F9E3F-8754-4039-B17A-053C2643E330}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C19F9E3F-8754-4039-B17A-053C2643E330}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C19F9E3F-8754-4039-B17A-053C2643E330}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C19F9E3F-8754-4039-B17A-053C2643E330}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{C19F9E3F-8754-4039-B17A-053C2643E330}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{C19F9E3F-8754-4039-B17A-053C2643E330}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{C19F9E3F-8754-4039-B17A-053C2643E330}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

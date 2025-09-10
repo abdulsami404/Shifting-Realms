@@ -1,0 +1,125 @@
+[gd_scene load_steps=24 format=3 uid="uid://buikodaoim8pj"]
+
+[ext_resource type="Script" uid="uid://ccp1e2bh4cvqj" path="res://scenes/GoldCoins.cs" id="1_c7xwi"]
+[ext_resource type="Texture2D" uid="uid://cq4xbaw51modd" path="res://anim/coins/Gold_21.png" id="1_un76j"]
+[ext_resource type="Texture2D" uid="uid://cqiqhe0sb8wvb" path="res://anim/coins/Gold_22.png" id="2_c7xwi"]
+[ext_resource type="Texture2D" uid="uid://cdmgbksycqb8j" path="res://anim/coins/Gold_23.png" id="3_cxcjb"]
+[ext_resource type="Texture2D" uid="uid://dx0ti8v1ghlqg" path="res://anim/coins/Gold_24.png" id="4_iam6c"]
+[ext_resource type="Texture2D" uid="uid://yysah57yvh0g" path="res://anim/coins/Gold_25.png" id="5_2a1cu"]
+[ext_resource type="Texture2D" uid="uid://bgok2fssqstt4" path="res://anim/coins/Gold_26.png" id="6_366uc"]
+[ext_resource type="Texture2D" uid="uid://hhw8xgnkevya" path="res://anim/coins/Gold_27.png" id="7_gmqmd"]
+[ext_resource type="Texture2D" uid="uid://bjpn2h2h4hn8k" path="res://anim/coins/Gold_28.png" id="8_le2mn"]
+[ext_resource type="Texture2D" uid="uid://bcblamvj1q5ko" path="res://anim/coins/Gold_29.png" id="9_27n1r"]
+[ext_resource type="Texture2D" uid="uid://eudhc0tkooqi" path="res://anim/coins/Gold_30.png" id="10_8ay1w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eeif5"]
+atlas = ExtResource("1_un76j")
+region = Rect2(0, 0, 563, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11m8k"]
+atlas = ExtResource("2_c7xwi")
+region = Rect2(0, 0, 559, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7y4r"]
+atlas = ExtResource("3_cxcjb")
+region = Rect2(0, 0, 504, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh1t5"]
+atlas = ExtResource("4_iam6c")
+region = Rect2(0, 0, 428, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47o10"]
+atlas = ExtResource("5_2a1cu")
+region = Rect2(0, 0, 262, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o505b"]
+atlas = ExtResource("6_366uc")
+region = Rect2(0, 0, 108, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx2d6"]
+atlas = ExtResource("7_gmqmd")
+region = Rect2(0, 0, 262, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flj2h"]
+atlas = ExtResource("8_le2mn")
+region = Rect2(0, 0, 428, 565)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahv1d"]
+atlas = ExtResource("9_27n1r")
+region = Rect2(0, 0, 503, 564)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrip1"]
+atlas = ExtResource("10_8ay1w")
+region = Rect2(0, 0, 559, 564)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hrye6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eeif5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11m8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7y4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qh1t5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47o10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o505b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lx2d6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flj2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahv1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrip1")
+}],
+"loop": true,
+"name": &"Gold_Coins",
+"speed": 18.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irm2s"]
+radius = 13.1529
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_c7xwi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_hrye6")
+animation = &"Gold_Coins"
+autoplay = "Gold_Coins"
+frame = 9
+frame_progress = 0.93745
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irm2s")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 160.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.5
+scale_amount_max = 2.5
+color = Color(1, 1, 0, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_coins_1_body_entered"]
